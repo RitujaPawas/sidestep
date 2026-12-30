@@ -26,6 +26,8 @@ setup(
         'console_scripts': [
             'talker = person_tracking.publisher_node:main',
             'listener = person_tracking.subscriber_node:main',
+            'image_pub = person_tracking.image_publisher:main',
+            'image_proc = person_tracking.image_processor:main',
         ],
     },
 )
