@@ -6,6 +6,11 @@
   <description>ROS 2 nodes for detecting and tracking people.</description>
   <maintainer email="maintainer@example.com">maintainer</maintainer>
   <license>AGPL-3.0-only</license>
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
 
   <export>
     <build_type>ament_python</build_type>
