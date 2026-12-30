@@ -1,0 +1,12 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.mp4
+*-gt.txt
+model_comparison/my_*.yaml
+model_comparison/tt_*.yaml
+.vscode/
