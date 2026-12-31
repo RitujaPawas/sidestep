@@ -29,6 +29,7 @@ setup(
             'image_pub = person_tracking.image_publisher:main',
             'image_proc = person_tracking.image_processor:main',
             'detector = person_tracking.detector_node:main',
+            'tracker = person_tracking.tracker_node:main',
         ],
     },
 )
