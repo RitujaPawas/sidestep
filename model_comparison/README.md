@@ -66,6 +66,23 @@ simple tracker (19 instead of 32). It is also the slowest, but fits the 100 ms a
 at 10 Hz sees more movement between frames, which is harder to track.
 
 
+## TrackTrack settings
+
+`python tune_tracktrack.py`
+
+| Setting | IDF1 | ID switches | IDs used |
+|---|---|---|---|
+| **Default** | **0.788** | **19** | 39 |
+| Short memory (15 frames) | 0.780 | 20 | 41 |
+| ReID | 0.772 | 21 | **35** |
+| ReID + short memory | 0.769 | 21 | 39 |
+
+ReID also compares how people look. Short memory forgets a hidden person after 15
+frames instead of 30.
+
+**Choice: the default settings.** Nothing scored better. The differences are small and
+come from one clip, so more tuning would risk fitting this video only.
+
 <br>
 
 
