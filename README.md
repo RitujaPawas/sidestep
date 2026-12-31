@@ -41,6 +41,23 @@ both ways it fails, because it only compares box positions:
 - **Wrong person:** 42 leaves on the left, and a man arriving there gets her ID.
 
 
+<!-- Main README.md: add this below "Person tracking: first version", above Credits -->
+
+## Person tracking: TrackTrack
+
+`yolo_tracker` finds people with YOLO11l and gives them IDs with TrackTrack, in one
+node. It replaces `detector` and `tracker`. TrackTrack also predicts where people are
+moving, so it can find them again after they were hidden.
+
+![The same moment tracked with TrackTrack](docs/tracking_tracktrack.gif)
+
+This is the same moment as above. The woman with the patterned bag now keeps 35 after
+walking behind someone, and the man arriving on the left gets his own ID, 44.
+
+Scored on all 30 frames per second, TrackTrack made 41% fewer ID switches than the first
+version (19 instead of 32). See the [model comparison](model_comparison/README.md#tracker-accuracy).
+
+It still makes mistakes, mostly when people cross in a crowd.
 
 
 <br>
@@ -55,5 +72,5 @@ All pictures and GIFs in this README are made from the MOT17-09 video by
 [MOTChallenge](https://motchallenge.net), licensed under
 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
 Except for the original frame under "Image pipeline", they are modified: edge
-detection, person boxes or IDs were added, and the GIF was shortened and resized.
+detection, person boxes or IDs were added, and the GIF were shortened and resized.
 They are shared under the same licence, not the project's AGPL-3.0 licence.

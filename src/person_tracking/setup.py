@@ -31,6 +31,7 @@ setup(
             'detector = person_tracking.detector_node:main',
             'tracker = person_tracking.tracker_node:main',
             'viewer = person_tracking.track_viewer:main',
+            'yolo_tracker = person_tracking.yolo_tracker_node:main',
         ],
     },
 )
