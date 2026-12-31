@@ -30,6 +30,7 @@ setup(
             'image_proc = person_tracking.image_processor:main',
             'detector = person_tracking.detector_node:main',
             'tracker = person_tracking.tracker_node:main',
+            'viewer = person_tracking.track_viewer:main',
         ],
     },
 )

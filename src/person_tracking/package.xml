@@ -12,6 +12,7 @@
   <depend>cv_bridge</depend>
   <depend>python3-opencv</depend>
   <depend>vision_msgs</depend>
+  <depend>message_filters</depend>
 
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
