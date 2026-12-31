@@ -82,14 +82,6 @@ Click a GIF to see it larger.
 These videos were checked by eye, not scored.
 
 
-## Credits
-
-All pictures and GIFs in this README are made from the MOT17-09, MOT17-11 and MOT17-12
-videos by [MOTChallenge](https://motchallenge.net), licensed under
-[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
-Except for the original frame under "Image pipeline", they are modified: edge
-detection, person boxes or IDs were added, and the GIFs were shortened and resized.
-They are shared under the same licence, not the project's AGPL-3.0 licence.
 
 <br>
 <br>
