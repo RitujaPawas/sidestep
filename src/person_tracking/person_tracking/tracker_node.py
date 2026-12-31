@@ -1,5 +1,4 @@
-"""Simple baseline tracker: matches people by box overlap (IoU) only."""
-
+"""Give each detected person an ID by matching overlapping boxes."""
 import rclpy
 from rclpy.node import Node
 from vision_msgs.msg import Detection2DArray

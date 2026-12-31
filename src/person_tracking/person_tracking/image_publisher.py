@@ -1,3 +1,5 @@
+"""Publish frames from a video file or live camera as ROS images."""
+
 import os
 import threading
 import time

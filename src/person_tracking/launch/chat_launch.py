@@ -1,3 +1,5 @@
+"""Start a listener and two talkers, one of them on a different topic."""
+
 from launch import LaunchDescription
 from launch_ros.actions import Node
 

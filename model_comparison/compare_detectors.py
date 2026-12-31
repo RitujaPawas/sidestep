@@ -1,5 +1,4 @@
-"""Compare detector speed on one video and save each result as an MP4."""
-
+"""Compare how fast each detector runs and how many people it finds."""
 import os
 import time
 import cv2

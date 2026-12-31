@@ -1,3 +1,5 @@
+
+"""Find the edges in each camera image and publish them."""
 import cv2
 import rclpy
 from rclpy.node import Node

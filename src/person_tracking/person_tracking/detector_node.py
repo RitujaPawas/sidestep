@@ -1,3 +1,5 @@
+"""Detect people with YOLO11 and publish their boxes."""
+
 import os
 import time
 

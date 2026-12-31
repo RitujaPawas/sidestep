@@ -1,3 +1,4 @@
+"""Print the text messages sent by the talker."""
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import String
