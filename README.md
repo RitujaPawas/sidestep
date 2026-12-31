@@ -60,6 +60,37 @@ version (19 instead of 32). See the [model comparison](model_comparison/README.m
 It still makes mistakes, mostly when people cross in a crowd.
 
 
+
+
+## Person tracking: moving camera
+
+A robot's camera moves, so the same tracker was run on two videos filmed by someone
+walking through a mall.
+
+| What works | What still fails |
+|---|---|
+| ![Three people keep their IDs while the camera moves](docs/tracking_moving_camera.gif) | ![A man gets a new ID after being hidden](docs/tracking_moving_camera_hidden.gif) |
+
+- **Left:** the three people in the middle keep 24, 25 and 26 while the camera walks
+  towards them. Just after the GIF ends, a man walks in front of the camera and takes 24.
+- **Right:** the man in the white shirt is 5, gets hidden by someone walking past, and
+  comes back as 29. The man in the red shirt keeps 8 through the whole GIF, and for about
+  25 seconds of the full video.
+
+Click a GIF to see it larger.
+
+These videos were checked by eye, not scored.
+
+
+## Credits
+
+All pictures and GIFs in this README are made from the MOT17-09, MOT17-11 and MOT17-12
+videos by [MOTChallenge](https://motchallenge.net), licensed under
+[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/).
+Except for the original frame under "Image pipeline", they are modified: edge
+detection, person boxes or IDs were added, and the GIFs were shortened and resized.
+They are shared under the same licence, not the project's AGPL-3.0 licence.
+
 <br>
 <br>
 
