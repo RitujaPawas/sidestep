@@ -2,7 +2,10 @@
 import os
 import time
 
+import numpy as np
 import rclpy
+# YOLO would otherwise load this mid-video, which drops frames
+import torchvision  # noqa: F401
 from cv_bridge import CvBridge
 from rclpy.node import Node
 from sensor_msgs.msg import Image
@@ -18,6 +21,9 @@ class YoloTrackerNode(Node):
         weights = os.path.expanduser(self.get_parameter('weights').value)
         self.bridge = CvBridge()
         self.model = YOLO(weights)
+        # The first run is slow, so do it before the video starts
+        blank = np.zeros((1080, 1920, 3), np.uint8)
+        self.model.predict(blank, device=0, verbose=False)
         self.count = 0
         self.seen = set()
         self.pub = self.create_publisher(Detection2DArray, 'tracks', 10)
