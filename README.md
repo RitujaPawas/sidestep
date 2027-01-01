@@ -2,7 +2,11 @@
 
 Human-aware robot navigation in ROS 2.
 
-**Status:** in progress. Building Part 1, detecting and tracking people.
+The goal is a robot that notices people and moves around them, instead of treating them
+like any other obstacle. So far it can detect people and follow each one with an ID.
+Moving around them comes next.
+
+**Status:** in progress. Part 1, detecting and tracking people, is nearly finished.
 
 ## Image pipeline
 
@@ -12,19 +16,15 @@ Human-aware robot navigation in ROS 2.
 |---|---|
 | ![Original video frame](docs/raw.png) | ![Edges found by image_proc](docs/edges.png) |
 
-
-
-
 ## Person detection
 
 `detector` runs YOLO11l on each frame and publishes the boxes on `/detections`.
-It keeps up with 10 Hz at about 47 ms per frame on an RTX 4060 Laptop GPU.
+It takes about 47 ms per frame on an RTX 4060 Laptop GPU, fast enough for 10 frames
+per second.
 
 | | |
 |---|---|
 | ![People detected by YOLO11l, first example](docs/detection_yoloL1.png) | ![People detected by YOLO11l, second example](docs/detection_yoloL2.png) |
-
-
 
 ## Person tracking: first version
 
@@ -33,60 +33,49 @@ the next. `viewer` draws the IDs and saves the result as a video.
 
 ![People tracked with IDs by the simple tracker](docs/tracking_iou.gif)
 
-This baseline gave out about 45 IDs for the 26 people in the clip. The GIF shows
-both ways it fails, because it only compares box positions:
+This version used about 45 IDs for the 26 people in the clip. It only compares box
+positions, so it fails in two ways, both shown in the GIF:
 
 - **New ID:** the woman with the patterned bag is 47, walks behind someone, and comes
   out as 52.
-- **Wrong person:** 42 leaves on the left, and a man arriving there gets her ID.
-
-
+- **Wrong person:** the woman with ID 42 leaves on the left, and a man arriving there
+  gets her ID.
 
 ## Person tracking: TrackTrack
 
 `yolo_tracker` finds people with YOLO11l and gives them IDs with TrackTrack, in one
 node. It replaces `detector` and `tracker`. TrackTrack also predicts where people are
-moving, so it can find them again after they were hidden.
+moving, so it can often find them again after they have been hidden.
 
 ![The same moment tracked with TrackTrack](docs/tracking_tracktrack.gif)
 
 This is the same moment as above. The woman with the patterned bag now keeps 35 after
 walking behind someone, and the man arriving on the left gets his own ID, 44.
 
-Scored on all 30 frames per second, TrackTrack made 41% fewer ID switches than the first
-version (19 instead of 32). See the [model comparison](model_comparison/README.md#tracker-accuracy).
+I picked TrackTrack because it had the fewest ID switches of the six setups I tested on
+this video: 19, against 32 for the first version. See the [model comparison](model_comparison/README.md#tracker-accuracy).
 
 It still makes mistakes, mostly when people cross in a crowd.
 
-
-
-
 ## Person tracking: moving camera
 
-A robot's camera moves, so the same tracker was run on two videos filmed by someone
-walking through a mall.
+A robot's camera moves with it, so TrackTrack was also tested on two videos filmed by
+someone walking through a mall. The results were checked by eye, not scored.
 
 | What works | What still fails |
 |---|---|
 | ![Three people keep their IDs while the camera moves](docs/tracking_moving_camera.gif) | ![A man gets a new ID after being hidden](docs/tracking_moving_camera_hidden.gif) |
 
-- **Left:** the three people in the middle keep 24, 25 and 26 while the camera walks
+- **Left:** the three people in the middle keep 24, 25 and 26 while the camera moves
   towards them. Just after the GIF ends, a man walks in front of the camera and takes 24.
-- **Right:** the man in the white shirt is 5, gets hidden by someone walking past, and
-  comes back as 29. The man in the red shirt keeps 8 through the whole GIF, and for about
+- **Right:** the man in the white shirt starts as 5, gets hidden by someone walking past,
+  and comes back as 29. The man in the red shirt keeps 8 through the whole GIF, and for about
   25 seconds of the full video.
 
 Click a GIF to see it larger.
 
-These videos were checked by eye, not scored.
-
-
-
 <br>
 <br>
-
-
-
 
 ## Credits
 
